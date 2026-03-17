@@ -1,0 +1,85 @@
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SectionTitle from "@/components/SectionTitle";
+
+const Octogono = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
+    <div className="container mx-auto px-6 py-16">
+      <Link to="/ufc" className="text-sm text-primary hover:underline mb-8 inline-block">← Voltar para Entendendo o UFC</Link>
+      <SectionTitle gradient>O Octógono</SectionTitle>
+
+      <div className="space-y-6 mt-10">
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">A Arena Icônica do UFC</h3>
+          <p className="text-txt-secondary leading-relaxed mb-4">
+            O Octógono é a arena oficial do UFC — uma estrutura octogonal que se tornou o símbolo mais reconhecível do MMA mundial. Projetado por Jason Cusson e introduzido no UFC 1 em 1993, o Octógono foi criado para ser uma arena neutra onde lutadores de qualquer disciplina pudessem competir em igualdade de condições.
+          </p>
+          <p className="text-txt-secondary leading-relaxed">
+            O formato octogonal foi escolhido especificamente para eliminar cantos (como em um ringue de boxe) onde um lutador poderia ficar preso, enquanto a cerca de aço garante que os lutadores não caiam da plataforma durante a luta.
+          </p>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Especificações Técnicas</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {[
+              { label: "Formato", value: "Octogonal (8 lados iguais)" },
+              { label: "Diâmetro", value: "30 pés (9,14 metros)" },
+              { label: "Área Total", value: "750 pés² (69,7 m²)" },
+              { label: "Altura da Cerca", value: "6 pés (1,83 metros)" },
+              { label: "Material da Cerca", value: "Aço revestido de vinil preto" },
+              { label: "Piso", value: "Lona sobre espuma de EVA acolchoada" },
+              { label: "Altura da Plataforma", value: "4 pés (1,22 metros) do chão" },
+              { label: "Entradas", value: "2 portões em lados opostos" },
+              { label: "Peso Total", value: "Aproximadamente 20 toneladas" },
+              { label: "Tempo de Montagem", value: "Aproximadamente 8 horas" },
+            ].map((spec) => (
+              <div key={spec.label} className="flex justify-between items-center p-3 bg-background/50 rounded border border-border">
+                <span className="text-sm text-txt-secondary">{spec.label}</span>
+                <span className="font-condensed text-sm font-bold text-primary">{spec.value}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Por que Octogonal?</h3>
+          <ul className="space-y-3">
+            {[
+              "Elimina cantos: Em um ringue quadrado, lutadores ficam presos nos cantos. O octógono minimiza esse problema com ângulos de 135°.",
+              "Visibilidade: O formato permite que o público veja a ação de qualquer ângulo na arena.",
+              "Segurança: A cerca impede que lutadores caiam da plataforma durante arremessos e quedas.",
+              "Neutralidade: Nenhuma arte marcial tem vantagem pelo formato — wrestlers, strikers e grapplers competem em igualdade.",
+              "Cage Work: A cerca criou uma dimensão extra do MMA — técnicas contra a grade são uma sub-disciplina própria.",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm text-txt-secondary">
+                <span className="text-primary font-bold mt-0.5">→</span> {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Curiosidades sobre o Octógono</h3>
+          <ul className="space-y-2">
+            {[
+              "💡 O Octógono é uma marca registrada do UFC — nenhuma outra organização pode usar o formato.",
+              "💡 O UFC viaja com múltiplos Octógonos para eventos simultâneos ao redor do mundo.",
+              "💡 A lona é trocada entre cada luta para garantir limpeza e segurança.",
+              "💡 O 'Octagon Girl' (ring girl) é uma tradição desde os primeiros eventos.",
+              "💡 Bruce Buffer, o anunciador oficial, já apresentou mais de 1.000 lutas dentro do Octógono.",
+              "💡 O APEX (UFC Performance Institute em Las Vegas) tem um Octógono permanente para eventos menores.",
+            ].map((item) => (
+              <li key={item} className="text-sm text-txt-secondary">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <Footer />
+  </div>
+);
+
+export default Octogono;

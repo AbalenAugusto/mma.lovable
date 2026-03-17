@@ -1,0 +1,62 @@
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { Toaster as Sonner } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
+import Index from "./pages/Index";
+import AtletasHub from "./pages/AtletasHub";
+import CampeoesAtuais from "./pages/CampeoesAtuais";
+import Lendas from "./pages/Lendas";
+import HistoriaCampeoes from "./pages/HistoriaCampeoes";
+import TodosLutadores from "./pages/TodosLutadores";
+import Rankings from "./pages/Rankings";
+import UFCHub from "./pages/UFCHub";
+import ArtesMarciais from "./pages/ArtesMarciais";
+import ArteDetalhe from "./pages/ArteDetalhe";
+import Noticias from "./pages/Noticias";
+import Sobre from "./pages/Sobre";
+import IslamProfile from "./pages/IslamProfile";
+import NotFound from "./pages/NotFound";
+import OQueE from "./pages/ufc/OQueE";
+import Divisoes from "./pages/ufc/Divisoes";
+import Octogono from "./pages/ufc/Octogono";
+import Regras from "./pages/ufc/Regras";
+import ComoIngressar from "./pages/ufc/ComoIngressar";
+import OndeAssistir from "./pages/ufc/OndeAssistir";
+import Eras from "./pages/ufc/Eras";
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          <Route path="/atletas" element={<AtletasHub />} />
+          <Route path="/atletas/campeoes" element={<CampeoesAtuais />} />
+          <Route path="/atletas/lendas" element={<Lendas />} />
+          <Route path="/atletas/historia" element={<HistoriaCampeoes />} />
+          <Route path="/atletas/todos" element={<TodosLutadores />} />
+          <Route path="/atletas/rankings" element={<Rankings />} />
+          <Route path="/ufc" element={<UFCHub />} />
+          <Route path="/ufc/oque-e" element={<OQueE />} />
+          <Route path="/ufc/divisoes" element={<Divisoes />} />
+          <Route path="/ufc/octogono" element={<Octogono />} />
+          <Route path="/ufc/regras" element={<Regras />} />
+          <Route path="/ufc/como-ingressar" element={<ComoIngressar />} />
+          <Route path="/ufc/onde-assistir" element={<OndeAssistir />} />
+          <Route path="/ufc/eras" element={<Eras />} />
+          <Route path="/artes-marciais" element={<ArtesMarciais />} />
+          <Route path="/artes-marciais/:id" element={<ArteDetalhe />} />
+          <Route path="/noticias" element={<Noticias />} />
+          <Route path="/sobre" element={<Sobre />} />
+          <Route path="/atleta/islam-makhachev" element={<IslamProfile />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+
+export default App;

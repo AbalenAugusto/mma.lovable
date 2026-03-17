@@ -1,0 +1,129 @@
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SectionTitle from "@/components/SectionTitle";
+
+const Regras = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
+    <div className="container mx-auto px-6 py-16">
+      <Link to="/ufc" className="text-sm text-primary hover:underline mb-8 inline-block">← Voltar para Entendendo o UFC</Link>
+      <SectionTitle gradient>Regras e Regulamentos</SectionTitle>
+
+      <div className="space-y-6 mt-10">
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Regras Unificadas do MMA</h3>
+          <p className="text-txt-secondary leading-relaxed mb-4">
+            O UFC segue as Regras Unificadas de MMA (Unified Rules of Mixed Martial Arts), adotadas pela primeira vez pela Comissão Atlética de Nova Jersey em 2001 e hoje reconhecidas em todo o mundo. Essas regras transformaram o MMA de um espetáculo "sem regras" em um esporte regulamentado e respeitado.
+          </p>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Formato das Lutas</h3>
+          <ul className="space-y-2">
+            {[
+              "Lutas regulares: 3 rounds de 5 minutos com 1 minuto de intervalo",
+              "Lutas de título e main events: 5 rounds de 5 minutos",
+              "Luvas obrigatórias de 4oz (113g) — abertas nos dedos para permitir grappling",
+              "Protetor bucal e cup (protetor genital) obrigatórios",
+              "Lutadores usam apenas shorts aprovados pelo UFC (uniforme Venum)",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm text-txt-secondary">
+                <span className="text-primary font-bold mt-0.5">→</span> {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Formas de Vitória</h3>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              { tipo: "KO (Knockout)", desc: "Nocaute — o lutador é derrubado e não consegue se defender. O árbitro encerra a luta." },
+              { tipo: "TKO (Technical Knockout)", desc: "Nocaute técnico — o árbitro, médico ou corner encerram a luta por incapacidade de continuar." },
+              { tipo: "Submission (Finalização)", desc: "O lutador desiste (tap out) devido a um estrangulamento ou chave articular." },
+              { tipo: "Decisão Unânime", desc: "Os 3 juízes concordam no vencedor ao final dos rounds." },
+              { tipo: "Decisão Dividida", desc: "2 dos 3 juízes dão a vitória para o mesmo lutador." },
+              { tipo: "Decisão Majoritária", desc: "2 juízes dão a vitória para um lutador e 1 declara empate." },
+              { tipo: "Desqualificação", desc: "Lutador é desqualificado por faltas repetidas ou flagrantes." },
+              { tipo: "No Contest", desc: "A luta é anulada (ex: falta acidental que impossibilita continuar)." },
+            ].map((v) => (
+              <div key={v.tipo} className="p-4 bg-background/50 rounded border border-border">
+                <h4 className="font-heading font-bold text-sm mb-1">{v.tipo}</h4>
+                <p className="text-xs text-txt-secondary">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Faltas (Golpes Ilegais)</h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {[
+              "Cabeçadas",
+              "Dedos nos olhos (eye poke)",
+              "Mordidas",
+              "Puxar cabelo",
+              "Golpes na nuca (back of the head)",
+              "Golpes na coluna vertebral",
+              "Golpes na virilha",
+              "Chutes/joelhadas em oponente caído na cabeça",
+              "Cotoveladas de 12-6 (de cima para baixo — recentemente revisada)",
+              "Agarrar a cerca (fence grab)",
+              "Agarrar shorts ou luvas do oponente",
+              "Cuspir no oponente",
+              "Fish hooking (dedos na boca/nariz)",
+              "Manipulação de articulações pequenas (dedos)",
+              "Arremessar o oponente de cabeça (spiking)",
+              "Golpes na garganta",
+            ].map((falta) => (
+              <div key={falta} className="flex items-center gap-2 text-sm text-txt-secondary p-2 bg-background/30 rounded">
+                <span className="text-red-500 font-bold">✕</span> {falta}
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Sistema de Pontuação (10-Point Must)</h3>
+          <p className="text-txt-secondary leading-relaxed mb-4">
+            O UFC utiliza o sistema "10-Point Must", o mesmo do boxe. Três juízes laterais ao octógono pontuam cada round:
+          </p>
+          <ul className="space-y-2">
+            {[
+              "10-9: Round normal — um lutador foi ligeiramente superior",
+              "10-8: Round dominante — um lutador dominou claramente (quedas, controle, dano significativo)",
+              "10-7: Round extremamente dominante (raro — quase finalização ou nocaute)",
+              "10-10: Round completamente equilibrado (extremamente raro)",
+              "Critérios de avaliação: 1) Dano efetivo, 2) Striking efetivo, 3) Grappling efetivo, 4) Agressividade, 5) Controle do octógono",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm text-txt-secondary">
+                <span className="text-primary font-bold mt-0.5">→</span> {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Papel do Árbitro</h3>
+          <ul className="space-y-2">
+            {[
+              "O árbitro pode parar a luta a qualquer momento se julgar que um lutador não pode se defender",
+              "Pode deduzir pontos por faltas (normalmente após 1 aviso)",
+              "Pode separar lutadores se não houver ação no clinch ou no chão",
+              "Pode pausar a luta por lesão acidental (ex: eye poke) e dar tempo de recuperação",
+              "Árbitros famosos: Herb Dean, Marc Goddard, Jason Herzog, Dan Miragliotta",
+            ].map((item) => (
+              <li key={item} className="flex items-start gap-2 text-sm text-txt-secondary">
+                <span className="text-primary font-bold mt-0.5">→</span> {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <Footer />
+  </div>
+);
+
+export default Regras;

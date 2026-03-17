@@ -1,0 +1,99 @@
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SectionTitle from "@/components/SectionTitle";
+import { DATA } from "@/data/mmaData";
+
+const Divisoes = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
+    <div className="container mx-auto px-6 py-16">
+      <Link to="/ufc" className="text-sm text-primary hover:underline mb-8 inline-block">← Voltar para Entendendo o UFC</Link>
+      <SectionTitle gradient>Divisões e Rankings</SectionTitle>
+
+      <p className="text-txt-secondary leading-relaxed mb-10 max-w-3xl">
+        O UFC organiza seus atletas em divisões de peso para garantir lutas justas e competitivas. Cada divisão tem um campeão, e o sistema de ranking determina quem são os principais contendores ao título.
+      </p>
+
+      <div className="bg-card/60 border border-border rounded-lg p-6 mb-8">
+        <h3 className="font-heading text-xl font-bold text-primary mb-4">Como Funciona o Ranking</h3>
+        <ul className="space-y-2">
+          {[
+            "Rankings são votados por um painel de jornalistas credenciados de MMA",
+            "Cada divisão tem um campeão e 15 lutadores ranqueados",
+            "Rankings são atualizados após cada evento",
+            "O ranking Pound-for-Pound (P4P) compara lutadores de todas as divisões",
+            "Vitórias sobre oponentes ranqueados têm mais peso",
+            "Inatividade prolongada pode resultar em queda no ranking",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-2 text-sm text-txt-secondary">
+              <span className="text-primary font-bold mt-0.5">→</span> {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <h3 className="font-heading text-2xl font-bold mb-6 border-l-4 border-primary pl-4">Divisões Masculinas</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+        {DATA.divisoes.masculino.map((d) => (
+          <div key={d.nome} className="bg-card/60 border border-border rounded-lg p-5">
+            <div className="flex justify-between items-start mb-2">
+              <h4 className="font-heading font-bold text-lg">{d.nome}</h4>
+              <span className="font-condensed text-xs text-primary bg-primary/10 px-2 py-1 rounded">{d.lbs} / {d.kg}</span>
+            </div>
+            <div className="text-sm text-primary font-bold mb-3">🏆 Campeão: {d.campeao}</div>
+            <div className="text-xs text-muted-foreground font-condensed uppercase tracking-wide mb-2">Top Contendores:</div>
+            <div className="flex flex-wrap gap-1.5">
+              {d.contendores.map((c) => (
+                <span key={c} className="text-xs bg-background/50 border border-border px-2 py-0.5 rounded">{c}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <h3 className="font-heading text-2xl font-bold mb-6 border-l-4 border-primary pl-4">Divisões Femininas</h3>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+        {DATA.divisoes.feminino.map((d) => (
+          <div key={d.nome} className="bg-card/60 border border-border rounded-lg p-5">
+            <div className="flex justify-between items-start mb-2">
+              <h4 className="font-heading font-bold text-lg">{d.nome}</h4>
+              <span className="font-condensed text-xs text-primary bg-primary/10 px-2 py-1 rounded">{d.lbs} / {d.kg}</span>
+            </div>
+            <div className="text-sm text-primary font-bold mb-3">🏆 Campeã: {d.campeao}</div>
+            <div className="text-xs text-muted-foreground font-condensed uppercase tracking-wide mb-2">Top Contendoras:</div>
+            <div className="flex flex-wrap gap-1.5">
+              {d.contendores.map((c) => (
+                <span key={c} className="text-xs bg-background/50 border border-border px-2 py-0.5 rounded">{c}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="bg-card/60 border border-border rounded-lg p-6">
+        <h3 className="font-heading text-xl font-bold text-primary mb-4">Peso e Corte de Peso</h3>
+        <p className="text-txt-secondary leading-relaxed mb-4">
+          Os lutadores devem bater o peso limite da sua divisão na pesagem oficial, que acontece no dia anterior à luta. O processo de corte de peso é uma das partes mais controversas do MMA.
+        </p>
+        <ul className="space-y-2">
+          {[
+            "Pesagem oficial acontece 24h antes da luta",
+            "Margem de 1 lb permitida para lutas não-titulares",
+            "Falhar no peso resulta em perda de porcentagem da bolsa (geralmente 20-30%)",
+            "Lutadores normalmente cortam entre 5-15 kg de água antes da pesagem",
+            "Após a pesagem, lutadores reidratam e podem pesar 10-20 lbs a mais no dia da luta",
+            "Discussões sobre regulamentação do corte de peso são constantes no esporte",
+          ].map((item) => (
+            <li key={item} className="flex items-start gap-2 text-sm text-txt-secondary">
+              <span className="text-primary font-bold mt-0.5">→</span> {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <Footer />
+  </div>
+);
+
+export default Divisoes;

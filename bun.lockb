@@ -1,0 +1,75 @@
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SectionTitle from "@/components/SectionTitle";
+
+const OQueE = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
+    <div className="container mx-auto px-6 py-16">
+      <Link to="/ufc" className="text-sm text-primary hover:underline mb-8 inline-block">← Voltar para Entendendo o UFC</Link>
+      <SectionTitle gradient>O que é o UFC</SectionTitle>
+
+      <div className="space-y-6 mt-10">
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Ultimate Fighting Championship</h3>
+          <p className="text-txt-secondary leading-relaxed mb-4">
+            O Ultimate Fighting Championship (UFC) é a maior e mais prestigiada organização de artes marciais mistas (MMA) do mundo. Fundada em 12 de novembro de 1993, em Denver, Colorado, EUA, por Art Davie, Rorion Gracie e Bob Meyrowitz, a organização nasceu com o objetivo de descobrir qual arte marcial era a mais eficaz em combate real.
+          </p>
+          <p className="text-txt-secondary leading-relaxed mb-4">
+            O primeiro evento, UFC 1, reuniu lutadores de diferentes disciplinas — boxe, wrestling, karate, jiu-jitsu, sumo e mais — em um torneio eliminatório sem divisões de peso, com pouquíssimas regras. Royce Gracie, representando o Brazilian Jiu-Jitsu, venceu o torneio e chocou o mundo.
+          </p>
+          <p className="text-txt-secondary leading-relaxed">
+            Hoje, o UFC promove mais de 40 eventos por ano, transmitidos para mais de 170 países, com um roster de mais de 700 atletas competindo em 12 divisões de peso (8 masculinas e 4 femininas). A organização é propriedade do grupo Endeavor (agora TKO Group Holdings) desde 2016, quando foi adquirida por aproximadamente US$ 4 bilhões.
+          </p>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Linha do Tempo</h3>
+          <ul className="space-y-3">
+            {[
+              { ano: "1993", desc: "UFC 1 em Denver. Royce Gracie vence o torneio." },
+              { ano: "1997", desc: "O UFC enfrenta pressão política e é banido em vários estados americanos." },
+              { ano: "2001", desc: "Zuffa LLC (Dana White, irmãos Fertita) compra o UFC por US$ 2 milhões." },
+              { ano: "2005", desc: "The Ultimate Fighter (reality show) transforma o UFC em fenômeno mainstream." },
+              { ano: "2009", desc: "UFC se expande globalmente com eventos na Europa, Ásia e América Latina." },
+              { ano: "2012", desc: "Introdução das divisões femininas com Ronda Rousey como estrela principal." },
+              { ano: "2016", desc: "UFC é vendido para o grupo WME-IMG (Endeavor) por US$ 4 bilhões." },
+              { ano: "2020", desc: "UFC continua operando durante a pandemia de COVID-19, se tornando um dos poucos esportes ao vivo." },
+              { ano: "2023", desc: "UFC celebra 30 anos com o UFC 300, um dos maiores cards da história." },
+            ].map((item) => (
+              <li key={item.ano} className="flex items-start gap-3 text-sm text-txt-secondary">
+                <span className="font-condensed font-bold text-primary min-w-[50px]">{item.ano}</span>
+                <span>{item.desc}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="bg-card/60 border border-border rounded-lg p-6">
+          <h3 className="font-heading text-xl font-bold text-primary mb-4">Números Impressionantes</h3>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { num: "700+", label: "Atletas no roster" },
+              { num: "170+", label: "Países com transmissão" },
+              { num: "40+", label: "Eventos por ano" },
+              { num: "12", label: "Divisões de peso" },
+              { num: "$4B", label: "Valor de venda em 2016" },
+              { num: "30+", label: "Anos de história" },
+              { num: "700+", label: "Eventos realizados" },
+              { num: "#1", label: "Organização de MMA do mundo" },
+            ].map((s) => (
+              <div key={s.label} className="text-center p-4 bg-background/50 rounded-lg border border-border">
+                <div className="font-heading text-2xl font-bold text-primary">{s.num}</div>
+                <div className="font-condensed text-xs text-muted-foreground uppercase tracking-wide mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+    <Footer />
+  </div>
+);
+
+export default OQueE;

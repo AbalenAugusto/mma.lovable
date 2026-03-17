@@ -1,0 +1,135 @@
+import { Link } from "react-router-dom";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import SectionTitle from "@/components/SectionTitle";
+
+const eras = [
+  {
+    nome: "Era Sem Regras (1993-2000)",
+    periodo: "UFC 1 — UFC 28",
+    desc: "O início brutal e caótico do UFC. Sem divisões de peso, com poucas regras e torneios eliminatórios no mesmo dia.",
+    marcos: [
+      "UFC 1 (1993): Royce Gracie vence o torneio e prova a eficácia do BJJ",
+      "Sem luvas, sem limite de tempo, sem divisões de peso",
+      "Torneios com até 8 lutadores no mesmo dia",
+      "Senador John McCain chama o UFC de 'cockfighting humano'",
+      "UFC é banido em 36 estados americanos",
+      "A organização quase faliu — chegou a perder milhões por evento",
+    ],
+    destaque: "Royce Gracie, Ken Shamrock, Dan Severn, Mark Coleman",
+  },
+  {
+    nome: "Era Zuffa / Reconstrução (2001-2005)",
+    periodo: "UFC 29 — UFC 51",
+    desc: "Dana White e os irmãos Fertita compram o UFC e começam a profissionalizar o esporte com regras unificadas e comissões atléticas.",
+    marcos: [
+      "Zuffa LLC compra o UFC por US$ 2 milhões em 2001",
+      "Adoção das Regras Unificadas de MMA",
+      "Criação de divisões de peso oficiais",
+      "Introdução de luvas obrigatórias e regulamentação médica",
+      "Tentativas de aprovação em comissões atléticas estaduais",
+      "UFC ainda operava no vermelho financeiramente",
+    ],
+    destaque: "Tito Ortiz, Randy Couture, Chuck Liddell, Matt Hughes",
+  },
+  {
+    nome: "Era TUF / Explosão (2005-2010)",
+    periodo: "UFC 52 — UFC 124",
+    desc: "The Ultimate Fighter transforma o UFC em fenômeno mainstream. A rivalidade Liddell vs. Couture e estrelas como GSP e Anderson Silva atraem milhões.",
+    marcos: [
+      "The Ultimate Fighter Season 1 (2005) — luta Griffin vs. Bonnar muda tudo",
+      "Chuck Liddell se torna o primeiro grande crossover star",
+      "Anderson Silva inicia o reinado mais dominante da história",
+      "Georges St-Pierre domina o peso meio-médio",
+      "UFC se torna lucrativo pela primeira vez",
+      "Expansão para eventos internacionais (UK, Canadá, Alemanha)",
+    ],
+    destaque: "Anderson Silva, Georges St-Pierre, Chuck Liddell, BJ Penn",
+  },
+  {
+    nome: "Era de Ouro / Globalização (2010-2016)",
+    periodo: "UFC 125 — UFC 207",
+    desc: "O UFC se torna verdadeiramente global. Ronda Rousey e Conor McGregor elevam o esporte a nível mainstream absoluto.",
+    marcos: [
+      "Ronda Rousey (2012) — introdução das divisões femininas",
+      "Conor McGregor — maior star da história do UFC",
+      "UFC 196: McGregor vs. Diaz — 1.6 milhão de PPV buys",
+      "UFC 202: Revanche gera 1.65 milhão de PPV buys",
+      "UFC 205: Primeiro evento no Madison Square Garden, NYC",
+      "McGregor se torna primeiro campeão simultâneo de duas divisões",
+      "Venda do UFC para Endeavor por US$ 4 bilhões (2016)",
+    ],
+    destaque: "Conor McGregor, Ronda Rousey, Jon Jones, Daniel Cormier, José Aldo",
+  },
+  {
+    nome: "Era Moderna / Pandemia (2016-2022)",
+    periodo: "UFC 208 — UFC 280",
+    desc: "O UFC navega a pandemia, se consolida como organização global dominante e uma nova geração de campeões emerge.",
+    marcos: [
+      "Khabib vs. McGregor (UFC 229, 2018) — 2.4 milhões de PPV buys (recorde)",
+      "UFC opera durante COVID-19 na 'Fight Island' em Abu Dhabi",
+      "Acordo com ESPN (US$ 1.5 bilhão)",
+      "Khabib se aposenta invicto em 29-0",
+      "Islam Makhachev conquista o título leve",
+      "Charles Oliveira se torna campeão após 10 anos no UFC",
+      "Alex Pereira transita do kickboxing para campeão do UFC",
+    ],
+    destaque: "Khabib Nurmagomedov, Israel Adesanya, Charles Oliveira, Amanda Nunes",
+  },
+  {
+    nome: "Era Atual (2023-presente)",
+    periodo: "UFC 283+",
+    desc: "Nova geração de superstars, expansão na Arábia Saudita e recordes sendo quebrados. O MMA nunca esteve tão grande.",
+    marcos: [
+      "UFC 300 (2024) — card histórico com Alex Pereira, Holloway e Zhang Weili",
+      "Max Holloway nocauteia Justin Gaethje nos últimos segundos do UFC 300",
+      "Islam Makhachev busca ser bicampeão (155 + 170 lbs)",
+      "Tom Aspinall domina a divisão peso-pesado",
+      "Expansão massiva na Arábia Saudita e Oriente Médio",
+      "Ilia Topuria emerge como nova superestrela",
+      "UFC continua batendo recordes de audiência e receita",
+    ],
+    destaque: "Islam Makhachev, Alex Pereira, Tom Aspinall, Ilia Topuria, Max Holloway",
+  },
+];
+
+const Eras = () => (
+  <div className="min-h-screen bg-background">
+    <Navbar />
+    <div className="container mx-auto px-6 py-16">
+      <Link to="/ufc" className="text-sm text-primary hover:underline mb-8 inline-block">← Voltar para Entendendo o UFC</Link>
+      <SectionTitle gradient>Eras do UFC</SectionTitle>
+      <p className="text-txt-secondary leading-relaxed mb-10 max-w-3xl">
+        A história do UFC é dividida em eras distintas, cada uma marcada por avanços, personalidades e momentos que moldaram o esporte como conhecemos hoje.
+      </p>
+
+      <div className="space-y-6">
+        {eras.map((era, i) => (
+          <div key={era.nome} className="bg-card/60 border border-border rounded-lg p-6">
+            <div className="flex items-start gap-4 mb-4">
+              <div className="font-heading text-4xl font-bold text-primary/20">{String(i + 1).padStart(2, "0")}</div>
+              <div>
+                <h3 className="font-heading text-xl font-bold">{era.nome}</h3>
+                <div className="font-condensed text-sm text-primary uppercase tracking-wide">{era.periodo}</div>
+              </div>
+            </div>
+            <p className="text-txt-secondary leading-relaxed mb-4">{era.desc}</p>
+            <ul className="space-y-2 mb-4">
+              {era.marcos.map((m) => (
+                <li key={m} className="flex items-start gap-2 text-sm text-txt-secondary">
+                  <span className="text-primary font-bold mt-0.5">→</span> {m}
+                </li>
+              ))}
+            </ul>
+            <div className="font-condensed text-xs text-muted-foreground uppercase tracking-wide">
+              Destaques: <span className="text-primary">{era.destaque}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+    <Footer />
+  </div>
+);
+
+export default Eras;
